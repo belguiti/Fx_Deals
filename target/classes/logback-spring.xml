@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Console logs : affiche tout -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%date %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File logs : uniquement TransactionService -->
+    <appender name="FILE_TS" class="ch.qos.logback.core.FileAppender">
+        <file>logg.txt</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%date %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ROOT LOGGER : console only -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!-- LOGGER for TransactionService only -->
+    <logger name="com.bloomberg.fx.service.DealValidationService" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE_TS"/>
+    </logger>
+
+</configuration>
